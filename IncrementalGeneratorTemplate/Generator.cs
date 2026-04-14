@@ -19,12 +19,12 @@ public class Generator : IIncrementalGenerator
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         context.RegisterPostInitializationOutput(
-            ctx => ctx.AddSource("MyCustomNamespace.Attributes.g.cs", Attribute)
+            ctx => ctx.AddSource("MyCustomGenerator.Attributes.g.cs", Attribute)
         );
 
         var sourceData = context.SyntaxProvider
             .ForAttributeWithMetadataName(
-                "MyCustomNamespace.MyCustomAttribute",
+                "MyCustomGenerator.MyCustomAttribute",
                 static (n, ct) => true,
                 static (ctx, ct) => GetDataToGenerate(ctx.SemanticModel, ctx.TargetNode, ct)
             );
