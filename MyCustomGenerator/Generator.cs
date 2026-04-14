@@ -11,16 +11,19 @@ public class Generator : IIncrementalGenerator
     private const string Attribute = """
     namespace MyCustomGenerator
     {
+        [global::Microsoft.CodeAnalysis.Embedded]
         [global::System.AttribuateUsage(global::System.AttributeTargets.Class)]
-        public class MyCustomAttribute : global::System.Attribute { }
+        internal class MyCustomAttribute : global::System.Attribute { }
     }
     """;
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        context.RegisterPostInitializationOutput(
-            ctx => ctx.AddSource("MyCustomGenerator.Attributes.g.cs", Attribute)
-        );
+        context.RegisterPostInitializationOutput(ctx =>
+        {
+            ctx.AddEmbeddedAttributeDefinition();
+            ctx.AddSource("MyCustomGenerator.Attributes.g.cs", Attribute);
+        });
 
         var sourceData = context.SyntaxProvider
             .ForAttributeWithMetadataName(
