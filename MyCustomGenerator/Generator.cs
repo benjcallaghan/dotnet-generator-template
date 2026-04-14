@@ -9,13 +9,13 @@ public record struct MyData(string Name);
 public class Generator : IIncrementalGenerator
 {
     private const string Attribute = """
-    namespace MyCustomGenerator
-    {
-        [global::Microsoft.CodeAnalysis.Embedded]
-        [global::System.AttribuateUsage(global::System.AttributeTargets.Class)]
-        internal class MyCustomAttribute : global::System.Attribute { }
-    }
-    """;
+        namespace MyCustomGenerator
+        {
+            [global::Microsoft.CodeAnalysis.Embedded]
+            [global::System.AttribuateUsage(global::System.AttributeTargets.Class)]
+            internal class MyCustomAttribute : global::System.Attribute { }
+        }
+        """;
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -28,17 +28,17 @@ public class Generator : IIncrementalGenerator
         var sourceData = context.SyntaxProvider
             .ForAttributeWithMetadataName(
                 "MyCustomGenerator.MyCustomAttribute",
-                static (n, ct) => true,
-                static (ctx, ct) => GetDataToGenerate(ctx.SemanticModel, ctx.TargetNode, ct)
+                static (n, ct) => true, // Assuming that the attribute is only applied to valid targets.
+                GetDataToGenerate
             );
 
         context.RegisterSourceOutput(sourceData, Execute);
     }
 
-    private static MyData GetDataToGenerate(SemanticModel model, SyntaxNode node, CancellationToken ct)
+    private static MyData GetDataToGenerate(GeneratorAttributeSyntaxContext context, CancellationToken ct)
     {
         // TODO: Transform the syntax node into a simpler data structure, which will be used to generate the source code.
-        var classNode = (ClassDeclarationSyntax)node;
+        var classNode = (ClassDeclarationSyntax)context.TargetNode;
         return new MyData(classNode.Identifier.Text);
     }
 
