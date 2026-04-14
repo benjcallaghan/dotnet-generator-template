@@ -1,3 +1,3 @@
 <Solution>
-  <Project Path="IncrementalGeneratorTemplate/IncrementalGeneratorTemplate.csproj" />
+  <Project Path="MyCustomGenerator/MyCustomGenerator.csproj" />
 </Solution>
