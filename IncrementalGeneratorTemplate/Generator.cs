@@ -1,15 +1,15 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace MyCustomNamespace;
+namespace MyCustomGenerator;
 
 public record struct MyData(string Name);
 
 [Generator]
-public class MyCustomGenerator : IIncrementalGenerator
+public class Generator : IIncrementalGenerator
 {
     private const string Attribute = """
-    namespace MyCustomNamespace
+    namespace MyCustomGenerator
     {
         [global::System.AttribuateUsage(global::System.AttributeTargets.Class)]
         public class MyCustomAttribute : global::System.Attribute { }
