@@ -5,5 +5,14 @@
     "identity": "IncrementalGeneratorTemplate",
     "name": "Incremental Generator Template",
     "shortName": "incremental-generator",
-    "sourceName": "MyCustomGenerator"
+    "sourceName": "MyCustomGenerator",
+    "symbols": {
+        "attributeName": {
+            "type": "parameter",
+            "datatype":"text",
+            "description": "The name of the marker attribute used to identify source generation targets.",
+            "displayName": "Attribute Name",
+            "replaces": "MyCustomAttribute"
+        }
+    }
 }
