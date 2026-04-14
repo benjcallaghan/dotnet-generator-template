@@ -1,35 +1,40 @@
 {
-    "$schema": "http://json.schemastore.org/template",
-    "author": "Ben Callaghan",
-    "classifications": ["Template", "Incremental Generator", "Source Generator", "C#"],
-    "identity": "IncrementalGeneratorTemplate",
-    "name": "Incremental Generator Template",
-    "shortName": "source-generator",
-    "sourceName": "MyCustomGenerator",
-    "symbols": {
-        "attributeName": {
-            "type": "parameter",
-            "datatype": "text",
-            "description": "The name of the marker attribute used to identify source generation targets.",
-            "displayName": "Attribute Name"
-        },
-        "normalizedAttributeName": {
-            "type": "derived",
-            "datatype": "text",
-            "valueSource": "attributeName",
-            "valueTransform": "addAttributeSuffix",
-            "replaces": "MyCustomAttribute"
-        }
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Ben Callaghan",
+  "classifications": [
+    "Template",
+    "Incremental Generator",
+    "Source Generator",
+    "C#"
+  ],
+  "identity": "IncrementalGeneratorTemplate",
+  "name": "Incremental Generator Template",
+  "shortName": "source-generator",
+  "sourceName": "MyCustomGenerator",
+  "symbols": {
+    "attributeName": {
+      "type": "parameter",
+      "datatype": "text",
+      "description": "The name of the marker attribute used to identify source generation targets.",
+      "displayName": "Attribute Name"
     },
-    "forms": {
-        "addAttributeSuffix": {
-            "identifier": "replace",
-            "pattern": "^(.*)(Attribute)?$",
-            "replacement": "$1Attribute"
-        }
-    },
-    "tags": {
-        "language": "C#",
-        "type": "project"
+    "normalizedAttributeName": {
+      "type": "derived",
+      "datatype": "text",
+      "valueSource": "attributeName",
+      "valueTransform": "addAttributeSuffix",
+      "replaces": "MyCustomAttribute"
     }
+  },
+  "forms": {
+    "addAttributeSuffix": {
+      "identifier": "replace",
+      "pattern": "^(.*)(Attribute)?$",
+      "replacement": "$1Attribute"
+    }
+  },
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  }
 }
